@@ -1,0 +1,71 @@
+{
+  "proyectos": [
+    {
+      "nombre": "Reservas",
+      "repo": "demo/reservas",
+      "comprobado": "2026-12-20",
+      "ofrece": [
+        {
+          "que": "API con autenticación en FastAPI",
+          "estado": "hecho",
+          "donde": "api/main.py",
+          "etiquetas": [
+            "api",
+            "fastapi",
+            "autenticacion"
+          ]
+        },
+        {
+          "que": "PostgreSQL con migraciones",
+          "estado": "hecho",
+          "donde": "migrations/",
+          "etiquetas": [
+            "postgres",
+            "migraciones"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Meteo",
+      "repo": "demo/meteo",
+      "comprobado": "2026-12-20",
+      "ofrece": [
+        {
+          "que": "Temperatura y lluvia diarias por estación",
+          "estado": "hecho",
+          "donde": "src/ingesta.py",
+          "etiquetas": [
+            "meteorologia",
+            "series-temporales"
+          ]
+        },
+        {
+          "que": "Aviso por correo si falla la descarga",
+          "estado": "diseño",
+          "donde": "docs/avisos.md",
+          "etiquetas": [
+            "avisos",
+            "correo"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Biblioteca",
+      "repo": "demo/biblioteca",
+      "comprobado": "2026-12-20",
+      "ofrece": [
+        {
+          "que": "Búsqueda en documentos con la fuente citada",
+          "estado": "hecho",
+          "donde": "src/buscar.py",
+          "etiquetas": [
+            "rag",
+            "citas"
+          ]
+        }
+      ]
+    }
+  ]
+}

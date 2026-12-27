@@ -1,0 +1,25 @@
+{
+  "id": "meteo-voz",
+  "de": "Meteo",
+  "origen": "ejemplo",
+  "fecha": "2026-12-20",
+  "pide": "Lectura del parte por voz",
+  "decision": "Saber si merece la pena construirlo",
+  "unidad": "no aplica",
+  "frecuencia": "no aplica",
+  "historico": "no aplica",
+  "fuente": "no aplica",
+  "licencia": "no aplica",
+  "urgencia": "por definir",
+  "etiquetas": [
+    "voz"
+  ],
+  "respuesta": {
+    "resultado": "NO TENGO",
+    "encontrado": [],
+    "resuelve": "Meteo",
+    "por_definir": [
+      "urgencia"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+name: Taller · almacén de piezas e instalador
+
+on:
+  push:
+    paths:
+      - "piezas/**"
+      - "taller/**"
+      - "proyectos/**"
+      - "CONTEXTO.md"
+      - "FUNCIONAMIENTO.md"
+      - ".github/workflows/taller.yml"
+  pull_request:
+    paths:
+      - "piezas/**"
+      - "taller/**"
+      - "proyectos/**"
+      - "CONTEXTO.md"
+      - "FUNCIONAMIENTO.md"
+      - ".github/workflows/taller.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  taller:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas del taller
+        run: python -m unittest discover -s taller/instalador -p 'test_*.py' -v
+      - name: Pruebas del validador del check
+        run: python -m unittest discover -s taller/check -p 'test_*.py' -v
+      - name: Panel (sin red)
+        run: python -m unittest discover -s taller/panel -p 'test_*.py' -v
+      - name: Índice (sin red)
+        run: python -m unittest discover -s taller/indice -p 'test_*.py' -v
+      - name: Portfolio y peticiones (sin red)
+        run: python -m unittest discover -s taller/portfolio -p 'test_*.py' -v
+      - name: Oferta y peticiones válidas
+        run: python taller/portfolio/peticion.py --validar
+      - name: Inventario del almacén al día
+        run: python taller/instalador/ccc_sync.py inventory
+      - name: Check de CCC válido
+        run: python taller/check/validar_check.py --check CONTEXTO.md --section "Check canónico"
+      # Solo en Linux: usa el Chrome que ya trae el runner y datos simulados.
+      - uses: actions/setup-node@v4
+        if: runner.os == 'Linux'
+        with:
+          node-version: "22"
+      - name: Panel en el navegador
+        if: runner.os == 'Linux'
+        env:
+          PANEL_PLAYWRIGHT: ${{ runner.temp }}/pw/node_modules/playwright-core
+          PANEL_NAVEGADOR: chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright-core@1.63.0
+          npm --prefix taller/panel/frontend ci
+          npm --prefix taller/panel/frontend run build
+          node taller/panel/frontend/e2e.mjs

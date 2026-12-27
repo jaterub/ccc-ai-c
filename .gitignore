@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+taller/panel/ocultos.local.json
+taller/panel/acceso.local.json
+taller/panel/ejecuciones/
+.runs/

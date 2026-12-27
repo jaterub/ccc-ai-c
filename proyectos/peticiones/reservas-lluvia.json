@@ -1,0 +1,36 @@
+{
+  "id": "reservas-lluvia",
+  "de": "Reservas",
+  "origen": "ejemplo",
+  "fecha": "2026-12-20",
+  "pide": "Lluvia diaria y previsión a siete días",
+  "decision": "Avisar de cancelaciones probables",
+  "unidad": "mm",
+  "frecuencia": "diaria",
+  "historico": "no aplica",
+  "fuente": "no aplica",
+  "licencia": "no aplica",
+  "urgencia": "por definir",
+  "etiquetas": [
+    "meteorologia",
+    "prevision"
+  ],
+  "respuesta": {
+    "resultado": "PARECIDO",
+    "encontrado": [
+      {
+        "proyecto": "Meteo",
+        "que": "Temperatura y lluvia diarias por estación",
+        "estado": "hecho",
+        "donde": "src/ingesta.py",
+        "no_cubre": [
+          "prevision"
+        ]
+      }
+    ],
+    "resuelve": "Reservas",
+    "por_definir": [
+      "urgencia"
+    ]
+  }
+}

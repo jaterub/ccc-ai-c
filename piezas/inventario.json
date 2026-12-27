@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "description": "Almacén de piezas de CCC. Cada pieza: departamento dueño, origen y archivos (src en el almacén -> dst en el proyecto). El proyecto declara qué piezas monta en .claude/piezas.json (origen, version = commit de CCC, piezas). hashes = sha256 por archivo (texto normalizado a LF); se regeneran con 'taller/instalador/ccc_sync.py inventory --write' y CI falla si no coinciden o si hay un archivo en piezas/ sin pieza.",
+  "piezas": {
+    "orquestadores/jefe-loop": {
+      "dueno": "Coordinación",
+      "origen": "CCC",
+      "archivos": [
+        {
+          "src": "piezas/orquestadores/jefe-loop.md",
+          "dst": "CLAUDE.md",
+          "append": "@CONTEXTO.md"
+        }
+      ],
+      "descripcion": "Orquestador del loop: triaje, plan, construir, verificar, criticar, entregar"
+    },
+    "agentes/planner": {
+      "dueno": "01 Producto",
+      "origen": "CCC",
+      "archivos": [
+        {
+          "src": "piezas/agentes/planner.md",
+          "dst": ".claude/agents/planner.md"
+        }
+      ],
+      "descripcion": "Descompone un encargo en plan con dependencias"
+    },
+    "agentes/researcher": {
+      "dueno": "Coordinación",
+      "origen": "CCC",
+      "archivos": [
+        {
+          "src": "piezas/agentes/researcher.md",
+          "dst": ".claude/agents/researcher.md"
+        }
+      ],
+      "descripcion": "Busca hechos y fuentes verificables"
+    },
+    "agentes/builder": {
+      "dueno": "04 Ingeniería",
+      "origen": "CCC",
+      "archivos": [
+        {
+          "src": "piezas/agentes/builder.md",
+          "dst": ".claude/agents/builder.md"
+        }
+      ],
+      "descripcion": "Construye código, documentos o análisis"
+    },
+    "agentes/critic": {
+      "dueno": "08 Calidad",
+      "origen": "CCC",
+      "archivos": [
+        {
+          "src": "piezas/agentes/critic.md",
+          "dst": ".claude/agents/critic.md"
+        }
+      ],
+      "descripcion": "Crítica adversarial contra los criterios de terminado"
+    },
+    "agentes/verifier": {
+      "dueno": "08 Calidad",
+      "origen": "CCC",
+      "archivos": [
+        {
+          "src": "piezas/agentes/verifier.md",
+          "dst": ".claude/agents/verifier.md"
+        }
+      ],
+      "descripcion": "Verificación objetiva: ejecuta, recalcula, contrasta"
+    },
+    "skills/ponytail-review": {
+      "dueno": "04 Ingeniería",
+      "origen": "DietrichGebert/ponytail (MIT)",
+      "archivos": [
+        {
+          "src": "piezas/skills/ponytail-review/SKILL.md",
+          "dst": ".claude/skills/ponytail-review/SKILL.md"
+        }
+      ],
+      "descripcion": "Revisa los cambios actuales; solo propone"
+    },
+    "skills/ponytail-audit": {
+      "dueno": "04 Ingeniería",
+      "origen": "DietrichGebert/ponytail (MIT)",
+      "archivos": [
+        {
+          "src": "piezas/skills/ponytail-audit/SKILL.md",
+          "dst": ".claude/skills/ponytail-audit/SKILL.md"
+        }
+      ],
+      "descripcion": "Audita un repo entero; solo propone"
+    },
+    "reglas/codigo-minimo": {
+      "dueno": "04 Ingeniería",
+      "origen": "DietrichGebert/ponytail (MIT)",
+      "archivos": [
+        {
+          "src": "piezas/reglas/codigo-minimo.md",
+          "dst": "AGENTS.md"
+        },
+        {
+          "src": "piezas/reglas/LICENSE-ponytail",
+          "dst": ".claude/LICENSE-ponytail"
+        }
+      ],
+      "descripcion": "Regla de código mínimo (ponytail, MIT) + su licencia"
+    },
+    "permisos/settings-base": {
+      "dueno": "07 Seguridad",
+      "origen": "CCC",
+      "archivos": [
+        {
+          "src": "piezas/permisos/settings-base.json",
+          "dst": ".claude/settings.json"
+        }
+      ],
+      "descripcion": "Permisos base de Claude Code"
+    },
+    "check/ficha": {
+      "dueno": "10 Gobierno",
+      "origen": "CCC",
+      "descripcion": "Gramática del check canónico (fases, cajas opcionales, tareas, IDs estables) y regla de estados derivados. La usa el validador del taller.",
+      "archivos": [
+        {
+          "src": "piezas/check/ficha/blueprint_check_parser.py",
+          "dst": "agentic-loop/tools/blueprint_check_parser.py"
+        },
+        {
+          "src": "piezas/check/ficha/blueprint_parent_status.py",
+          "dst": "agentic-loop/tools/blueprint_parent_status.py"
+        }
+      ]
+    },
+    "check/kanban": {
+      "dueno": "10 Gobierno",
+      "origen": "CCC",
+      "descripcion": "Sincronizador canónico parametrizado, creación incremental de Issues, jerarquía y Kanban, corrección de cierres, plan sin escrituras, copia de campos mutables y journal. Requiere check/ficha; nunca escribe sin configuración y activación aprobadas. Copia privada verificable y paginada del tablero para migraciones.",
+      "requiere": [
+        "check/ficha"
+      ],
+      "archivos": [
+        {
+          "src": "piezas/check/kanban/tools/guard_issue_closure.py",
+          "dst": "agentic-loop/tools/guard_issue_closure.py"
+        },
+        {
+          "src": "piezas/check/kanban/tools/enforce_issue_closure.py",
+          "dst": "agentic-loop/tools/enforce_issue_closure.py"
+        },
+        {
+          "src": "piezas/check/kanban/tests/test_blueprint_group_hierarchy.py",
+          "dst": "agentic-loop/tests/test_blueprint_group_hierarchy.py"
+        },
+        {
+          "src": "piezas/check/kanban/tests/test_blueprint_parent_status.py",
+          "dst": "agentic-loop/tests/test_blueprint_parent_status.py"
+        },
+        {
+          "src": "piezas/check/kanban/tests/test_guard_issue_closure.py",
+          "dst": "agentic-loop/tests/test_guard_issue_closure.py"
+        },
+        {
+          "src": "piezas/check/kanban/workflows/sync-blueprint-all.yml",
+          "dst": ".github/workflows/sync-blueprint-all.yml"
+        },
+        {
+          "src": "piezas/check/kanban/workflows/sync-blueprint-parent-project.yml",
+          "dst": ".github/workflows/sync-blueprint-parent-project.yml"
+        },
+        {
+          "src": "piezas/check/kanban/workflows/guard-canonical-closures.yml",
+          "dst": ".github/workflows/guard-canonical-closures.yml"
+        },
+        {
+          "src": "piezas/check/kanban/workflows/check-hierarchy-tests.yml",
+          "dst": ".github/workflows/check-hierarchy-tests.yml"
+        },
+        {
+          "src": "piezas/check/kanban/tools/canonical_config.py",
+          "dst": "agentic-loop/tools/canonical_config.py"
+        },
+        {
+          "src": "piezas/check/kanban/tools/canonical_plan.py",
+          "dst": "agentic-loop/tools/canonical_plan.py"
+        },
+        {
+          "src": "piezas/check/kanban/tools/canonical_github.py",
+          "dst": "agentic-loop/tools/canonical_github.py"
+        },
+        {
+          "src": "piezas/check/kanban/tools/canonical_sync.py",
+          "dst": "agentic-loop/tools/canonical_sync.py"
+        },
+        {
+          "src": "piezas/check/kanban/tests/test_canonical_sync.py",
+          "dst": "agentic-loop/tests/test_canonical_sync.py"
+        },
+        {
+          "src": "piezas/check/kanban/tools/canonical_backup.py",
+          "dst": "agentic-loop/tools/canonical_backup.py"
+        }
+      ]
+    },
+    "reglas/flujo-git": {
+      "dueno": "10 Gobierno",
+      "origen": "CCC",
+      "descripcion": "Reglas senior de ramas, PR, revisión, fusión con merge commit y bajada/subida de piezas. Se activará en los proyectos cuando el orquestador jefe-loop la importe (siguiente versión).",
+      "archivos": [
+        {
+          "src": "piezas/reglas/flujo-git.md",
+          "dst": ".claude/reglas/flujo-git.md"
+        }
+      ]
+    },
+    "infra/postgres": {
+      "dueno": "05 Plataforma",
+      "origen": "CCC",
+      "descripcion": "Arranque local de PostgreSQL con Docker Compose, con base y usuario configurables y volumen por proyecto.",
+      "archivos": [
+        {
+          "src": "piezas/infra/postgres/compose.yml",
+          "dst": "infra/postgres/compose.yml"
+        },
+        {
+          "src": "piezas/infra/postgres/README.md",
+          "dst": "infra/postgres/README.md"
+        },
+        {
+          "src": "piezas/infra/postgres/.gitignore",
+          "dst": "infra/postgres/.gitignore"
+        }
+      ]
+    },
+    "infra/arranque": {
+      "dueno": "05 Plataforma",
+      "origen": "CCC",
+      "descripcion": "Arranque común de proyectos: hook SessionStart que compara piezas con CCC y guarda pre-push que pasa los tests con uv.",
+      "archivos": [
+        {
+          "src": "piezas/infra/arranque/ccc-arranque.sh",
+          "dst": ".claude/hooks/ccc-arranque.sh"
+        },
+        {
+          "src": "piezas/infra/arranque/pre-push",
+          "dst": ".githooks/pre-push"
+        },
+        {
+          "src": "piezas/infra/arranque/README.md",
+          "dst": ".claude/hooks/README-arranque.md"
+        }
+      ]
+    }
+  },
+  "subida_dirs": [
+    ".claude/agents/",
+    ".claude/skills/",
+    ".claude/tools/",
+    "agentic-loop/tools/",
+    "infra/"
+  ],
+  "hashes": {
+    "piezas/orquestadores/jefe-loop.md": "ee01817e6a1e86a273795899743225165277baf45bf6f984512ce86476fa941e",
+    "piezas/agentes/planner.md": "24a00a60a0b3dd1215df780ccb74b8ca2272acc1811e0111e1c66b9c63515808",
+    "piezas/agentes/researcher.md": "3633e1df5ca6f02b26e2e8c4efec92ddec3913ea7174f52ec609b0ed9322ce14",
+    "piezas/agentes/builder.md": "afe0596fa317a860609e0973cfc08bb8ff1d5d828a8986d88dcded3c0f0b1a8c",
+    "piezas/agentes/critic.md": "bec7fc53a943cfe651e09cf4faf73804724ef6a64974de8f3acf02d93904f826",
+    "piezas/agentes/verifier.md": "51b4e4ca30d2ba33b63b94561669c76f711322b4e0a4dcff82879c4eb5640c62",
+    "piezas/skills/ponytail-review/SKILL.md": "9eaf7ed8705babeabe3951c47d9b58f8a07a53764591d71ef99e0ad096b044d4",
+    "piezas/skills/ponytail-audit/SKILL.md": "05d9cf49a88dca42c49cf7e6d915d104ecdd2eacd876bb3cc4095c89390d250a",
+    "piezas/reglas/codigo-minimo.md": "3687b4b93ce0cb5632d00c96160c05c95454eb8d689384f20a5742bdad62aeee",
+    "piezas/reglas/LICENSE-ponytail": "3f431cf047d32fe2a4a667954c33b3bbdac064d96147c094f03a17bc0e81fc7a",
+    "piezas/permisos/settings-base.json": "4954907a4188c33ac5795ae7638c1eeeb4cb7abd75f66b16f2e1708e1318b40a",
+    "piezas/check/ficha/blueprint_check_parser.py": "aeaad7f2cba068f17bae4aa42244b367d1fa7789687d74fd6f0b1d2752d711e3",
+    "piezas/check/ficha/blueprint_parent_status.py": "e3389dc5770b12579227c86adeebedf4c6f125bddaa3f11809e1b4047121d689",
+    "piezas/check/kanban/tools/guard_issue_closure.py": "be8437e05821ca12aeb21d374fb62bdb698f5cdb57c257efc60c6bf6745718be",
+    "piezas/check/kanban/tools/enforce_issue_closure.py": "998f007f00f96b710df8685658cf504a8337dd97b4d136d2595c81351324954b",
+    "piezas/check/kanban/tests/test_blueprint_group_hierarchy.py": "02328a23cd2c2ba058fa3c00f463cd2dd2158590eff874f4ba80928aeab30463",
+    "piezas/check/kanban/tests/test_blueprint_parent_status.py": "01c97d7c371ce0cd4894917167109b41793f1a393ad2de75a0ea05ce4da61eaf",
+    "piezas/check/kanban/tests/test_guard_issue_closure.py": "ba910f94f70527154abd1ea2608dc75ecfb4bb003215b1e4c54e8a08b71a4b23",
+    "piezas/check/kanban/workflows/sync-blueprint-all.yml": "6d3c9f5b341b27654726bf1223550d5a4870f77171f9ba1573994a4aa70cddd6",
+    "piezas/check/kanban/workflows/sync-blueprint-parent-project.yml": "6238850e0b5163cfcb3f96ad2b3a13dcfddfc003a77e9493eae2cee0a3e7e373",
+    "piezas/check/kanban/workflows/guard-canonical-closures.yml": "101f7d21f6d7f4f57ddfda15250aac8a72fe2a33ed5d320cc10d73287de0818d",
+    "piezas/check/kanban/workflows/check-hierarchy-tests.yml": "2fe39718e49a200026a3b548b977051bdf47ad7fb6c2973bfcc6263318f8a174",
+    "piezas/check/kanban/tools/canonical_config.py": "f8e6e74cbb26400ca0fbb4be46eadf945745da3e186f205eba3a09852473241d",
+    "piezas/check/kanban/tools/canonical_plan.py": "2584c2f4890ea8a66ec91a5c7440223d32163e0d810a338823eb828cb360fa90",
+    "piezas/check/kanban/tools/canonical_github.py": "b0f494829fd0a828a6afcdae7878abd480efa56baa0d16376c078c01c70e3dd5",
+    "piezas/check/kanban/tools/canonical_sync.py": "22dd12f7c49e51bc06f569cab2028fb17d75ebcf3fdaa0900ebb084d0d8efc4f",
+    "piezas/check/kanban/tests/test_canonical_sync.py": "daf40fa9d68529da68835b7563057bae2f6c64ab344dd70b884f09339f1c0f73",
+    "piezas/check/kanban/tools/canonical_backup.py": "b6a80ab0b24f43b1e3bae3c8c5ab79fbdbfe30d177874bc03ac9f373137e5eb6",
+    "piezas/reglas/flujo-git.md": "de24c7bf6d7522191c7efa7d8ea79e0d7a8319656f1ce1a92abfcfcad088c17e",
+    "piezas/infra/postgres/compose.yml": "21826ed2b17b0167610c3c6a75c82ab551c9abd7bcadcc82de74867c0a1d8590",
+    "piezas/infra/postgres/README.md": "785d7210a592837a287974bb48544861df6a91cbffae8bd9730bd4097c4c43b8",
+    "piezas/infra/postgres/.gitignore": "a979dee4203ca16dbc7a78af6c5bdb9ca036b1f81461f8367aae26f9fc7f7e6e",
+    "piezas/infra/arranque/ccc-arranque.sh": "16cbd27544139cd44eb5ced06fdfb523ac53196ddbd80783b8b93384f5258459",
+    "piezas/infra/arranque/pre-push": "0e7876a02d75842e511588627b4ed560976bc10d3161a75fea66b82fece77a4c",
+    "piezas/infra/arranque/README.md": "090ada1d1d60a21306f57dd193603f1286d7a91553083b4c9381d34b578699c4"
+  }
+}

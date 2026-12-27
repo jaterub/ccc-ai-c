@@ -1,0 +1,34 @@
+{
+  "id": "biblioteca-api",
+  "de": "Biblioteca",
+  "origen": "ejemplo",
+  "fecha": "2026-12-20",
+  "pide": "API con autenticación",
+  "decision": "Reutilizar el acceso en vez de escribirlo",
+  "unidad": "no aplica",
+  "frecuencia": "no aplica",
+  "historico": "no aplica",
+  "fuente": "no aplica",
+  "licencia": "no aplica",
+  "urgencia": "por definir",
+  "etiquetas": [
+    "api",
+    "autenticacion"
+  ],
+  "respuesta": {
+    "resultado": "TENGO",
+    "encontrado": [
+      {
+        "proyecto": "Reservas",
+        "que": "API con autenticación en FastAPI",
+        "estado": "hecho",
+        "donde": "api/main.py",
+        "no_cubre": []
+      }
+    ],
+    "resuelve": "Reservas",
+    "por_definir": [
+      "urgencia"
+    ]
+  }
+}
