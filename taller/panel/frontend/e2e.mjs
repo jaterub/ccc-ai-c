@@ -134,8 +134,10 @@ async function doubleTap(browser, delay) {
   const { page, w, go, posts } = await open(browser, 390)
   w.permissions = [permission('p1', 'first'), permission('p2', 'second')]
   await go('')
-  await page.waitForTimeout(1700)
-  const box = await page.getByRole('button', { name: 'Permitir' }).first().boundingBox()
+  // The buttons unlock after a pause; on a slow machine it can end later than a fixed wait.
+  const allow = page.getByRole('button', { name: 'Permitir' }).first()
+  await page.waitForFunction((b) => !b.disabled, await allow.elementHandle())
+  const box = await allow.boundingBox()
   const at = [box.x + box.width / 2, box.y + box.height / 2]
   await page.mouse.click(...at)
   await page.waitForTimeout(delay)

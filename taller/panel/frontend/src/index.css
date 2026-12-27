@@ -29,6 +29,7 @@ button.quiet:hover { border-color: var(--edge); }
 button:disabled { opacity: .5; cursor: default; }
 input[type='radio'] { width: 18px; height: 18px; }
 textarea { width: 100%; resize: vertical; }
+select { max-width: 100%; }
 
 .app { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: 100vh; }
 .side { background: var(--side); padding: 24px 14px; }
@@ -82,7 +83,7 @@ section > .card + .card { margin-top: 12px; }
 .row.line .status + span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 fieldset { border: 0; padding: 0; margin: 12px 0; }
 fieldset label { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-right: 12px; }
-.field { display: grid; gap: 4px; margin-bottom: 12px; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 12px; }
 .field span { font-size: 14px; color: var(--soft); }
 
 .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 8px 0 20px; }
