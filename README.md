@@ -19,7 +19,7 @@ I run several projects with Claude Code and Codex. The hard part stopped being t
 - **Reuses parts between projects.** Agents, rules and permissions are stored with SHA-256 hashes, and the installer stops instead of overwriting local changes.
 - **Matches requests between projects.** One project asks for something, and a tag search with no AI answers "have it", "similar" or "don't have it".
 
-![One task: the coordinator, the approved order and the agent](docs/room.png)
+![A finished task: the verdict, the approved order and the agent's summary](docs/room.png)
 
 ## How it is built
 
