@@ -1,6 +1,8 @@
 # CCC AI
 
-**A local control panel for running AI coding agents across several projects, where a person approves every step that matters.**
+**AI agents do the work. A person approves every step that matters.**
+
+A local control panel for running AI coding agents across several projects. See it with the rest of my work at [jaterub.github.io](https://jaterub.github.io).
 
 I run several projects with Claude Code and Codex. The hard part stopped being the code and became the control: which agent is doing what, what it is allowed to touch, what it costs, and what is waiting for me. CCC puts that on one screen.
 
@@ -19,7 +21,19 @@ I run several projects with Claude Code and Codex. The hard part stopped being t
 - **Reuses parts between projects.** Agents, rules and permissions are stored with SHA-256 hashes, and the installer stops instead of overwriting local changes.
 - **Matches requests between projects.** One project asks for something, and a tag search with no AI answers "have it", "similar" or "don't have it".
 
-![A finished task: the verdict, the approved order and the agent's summary](docs/room.png)
+## One task, from request to review
+
+**1. Approve.** Before an agent starts, I approve which files it may change, how the result is checked and how many tokens it may use.
+
+![An order waiting for approval, with allowed files, check and token budget](docs/approve.webp)
+
+**2. Review.** One agent builds, another checks, and I decide whether to publish.
+
+![A finished order with the coordinator's verdict and the agent's summary](docs/review.webp)
+
+**3. Measure.** Tokens, time and attempts stay on record for each task.
+
+![Agents view with daily totals and a list of tasks](docs/usage.webp)
 
 ## How it is built
 
