@@ -46,6 +46,10 @@ I run several projects with Claude Code and Codex. The hard part stopped being t
 
 GitHub Actions is set up to run the tests on Linux and Windows, plus a browser run on desktop and mobile widths with simulated data.
 
+## Built the way it works
+
+I build with AI coding agents. I decide what to build, set the limits and approve what ships. The agents write most of the code.
+
 ## Try it
 
 You need Python 3.10+, Node.js 22+ and a GitHub token. Launching agents also needs Claude Code or Codex installed.
